@@ -1,34 +1,49 @@
 # AGENTS.md
 
-Входная точка для агентов, работающих с репозиторием Engineering Toolkit.
+Инструкция для агентов, работающих с репозиторием Engineering Toolkit.
 
-## Карта репозитория
+## Среда и команды
 
-| Каталог | Назначение |
-|---|---|
-| `core/` | Toolkit Core: переносимые агенты, Skills, правила и шаблоны |
-| `adapters/opencode/` | Всё специфичное для OpenCode 2 |
-| `research/knowledge-base/` | Python-пакет `toolkit_kb` — база знаний |
-| `architecture/`, `development/` | Материалы направлений Architecture и Development |
-| `lifecycle/` | Python-пакет `toolkit` — установка и обновление |
-| `presets/`, `testing/` | Пресеты внешних инструментов, фикстуры Test Workspace |
-| `docs/` | Концепция с реестром решений, дорожная карта, спецификации, соглашения |
+Нужен Python 3.12+ и [uv](https://docs.astral.sh/uv/).
 
-## Команды
+- `uv sync` — создать `.venv` и установить рабочие пакеты (корневой `pyproject.toml` — uv workspace).
+- `uv run pytest` — все тесты (`lifecycle/tests`, `research/knowledge-base/tests`; см. `testpaths` в корневом `pyproject.toml`).
+- `uv run pytest <путь>` — один файл, например `uv run pytest lifecycle/tests/test_cli.py`; `-k <имя>` — один тест.
+- `uv run toolkit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`).
+- Перед коммитом `uv run pytest` должен пройти.
 
-```bash
-uv sync        # окружение и пакеты
-uv run pytest  # тесты
-```
+## Структура
 
-## Правила
+- `lifecycle/` — пакет `toolkit`: установка/обновление в Workspace; код в `src/toolkit/`.
+- `research/knowledge-base/` — пакет `toolkit_kb`: база знаний; код в `src/toolkit_kb/`.
+- `core/` — переносимое содержимое (агенты, Skills, правила, шаблоны), без настроек конкретной среды.
+- `adapters/opencode/` — всё специфичное для OpenCode 2.
+- `architecture/`, `development/` — материалы направлений; `presets/`, `testing/test-workspace/` — пресеты и фикстуры; `docs/` — концепция, дорожная карта, спецификации, соглашения.
 
-- Следуйте решениям DEC-01…DEC-12 из [концепции](docs/01-engineering-toolkit.md). Новые решения сначала согласуйте с пользователем.
-- В `core/` нет настроек конкретной агентной среды. Всё специфичное для OpenCode 2 находится в `adapters/opencode/`.
-- Секреты и ключи API в репозиторий не попадают.
-- Изменения передаются только из Toolkit в Workspace. Файлы пользователя не перезаписываются.
-- Каждый шаг завершается проверкой: `uv run pytest` проходит.
+Корневой `pyproject.toml` — виртуальный workspace (`tool.uv.package = false`), собственного пакета в корне нет.
 
-## Язык
+## Версии
 
-Идентификаторы в коде — английские. Документация, комментарии и docstring — на русском языке.
+- Оба пакета (`toolkit`, `toolkit_kb`) — заглушки этапа 1: реализован только `toolkit version`; `toolkit_kb` пока пуст.
+- Версия пакета хранится только в `__init__.py` (`__version__`), `pyproject.toml` берёт её через hatch — менять нужно `__init__.py`.
+- Остальные компоненты (сейчас `core`, `adapters/opencode`, пресеты) имеют `manifest.yaml` с `name`, `version`, `description`; строки в кавычках.
+
+## Соглашения
+
+- Идентификаторы — английский; документация, комментарии, docstring — русский.
+- Ветка по умолчанию сейчас — `master` (хотя `docs/conventions.md` называет её `main`); ветки `feat/`, `fix/`, `docs/`, `chore/`; коммит `тип(область): что сделано` на русском, один логический шаг — один коммит.
+- Новые решения (DEC-01…DEC-12, `docs/01-engineering-toolkit.md`) и изменения соглашений согласовывать с пользователем перед внедрением.
+- Секреты не коммитить (`.env`, `*.local.json` в `.gitignore`); через переменные окружения и ссылки `{env:ИМЯ}`.
+- Изменения идут только из Toolkit в Workspace (каталоги `.toolkit/`, `.opencode/`); пользовательские файлы, включая `opencode.jsonc`, не перезаписываются.
+- `testing/test-workspace/` содержит только фикстуры; сам Test Workspace создаётся вне репозитория.
+
+## Development Environment
+
+- Конфигурация проекта — `.opencode/opencode.json` (OpenCode 2: `plugins`, `mcp.servers`, плагины закреплены точными версиями).
+- Toolkit Core: правила в `core/rules/common.md`, Skills в `core/skills/*/SKILL.md`, агенты в `core/agents/`, шаблоны в `core/templates/`. В dev env Skills подключены через `skills: ["core/skills"]`, агенты продублированы в `.opencode/agents/` до появления установщика (этап 4).
+- Контекст: `@upstash/context7-opencode@0.2.2`, `@plannotator/opencode@0.29.64` (`workflow: plan-agent`), MCP `github` (read-only, toolsets `repos,issues,pull_requests`) и `tinyfish` (через `permissions` разрешены только `search` и `fetch_content`).
+- GitHub MCP берёт токен из `~/.config/opencode/github-token` через `{file:...}` (не коммитить); Context7 и TinyFish авторизованы через `/mcps` (OAuth). После правки конфигурации помогает `opencode reload`, проверка — `opencode mcp list` и `opencode plugin list`.
+
+## Отсутствует в репозитории
+
+CI-воркфлоуы, pre-commit и другие файлы правил (`cursor`, `copilot-instructions`) — не полагайтесь на них. Подробные соглашения — в `docs/conventions.md`.

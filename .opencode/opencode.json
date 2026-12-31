@@ -1,0 +1,36 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["core/skills"],
+  "plugins": [
+    "@upstash/context7-opencode@0.2.2",
+    {
+      "package": "@plannotator/opencode@0.29.64",
+      "options": {
+        "workflow": "plan-agent",
+        "planningAgents": ["plan"]
+      }
+    }
+  ],
+  "permissions": [
+    { "action": "tinyfish_*", "resource": "*", "effect": "deny" },
+    { "action": "tinyfish_search", "resource": "*", "effect": "allow" },
+    { "action": "tinyfish_fetch_content", "resource": "*", "effect": "allow" }
+  ],
+  "mcp": {
+    "servers": {
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/readonly",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.config/opencode/github-token}",
+          "X-MCP-Toolsets": "repos,issues,pull_requests"
+        }
+      },
+      "tinyfish": {
+        "type": "remote",
+        "url": "https://agent.tinyfish.ai/mcp"
+      }
+    }
+  }
+}
