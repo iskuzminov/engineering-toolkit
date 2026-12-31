@@ -5,6 +5,9 @@ on:
     tags:
       - 'toolkit-v*'
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -29,7 +32,7 @@ jobs:
           cp -r adapters "$BUILD_DIR/"
           cp -r presets "$BUILD_DIR/"
           cp -r research/knowledge-base/src "$BUILD_DIR/knowledge-base-src"
-          cp research/knowledge-base/pyproject.toml "$BUILD_DIR/knowledge-base-src/" 2>/dev/null || true
+          cp research/knowledge-base/pyproject.toml "$BUILD_DIR/knowledge-base-src/"
 
           # bundle.json описывает формат бандла и совместимость
           cat > "$BUILD_DIR/bundle.json" <<EOF
@@ -57,6 +60,7 @@ jobs:
       - name: Создать checksum
         run: |
           ZIP_NAME="engineering-toolkit-${TOOLKIT_VERSION}.zip"
+          test -f "$ZIP_NAME"
           sha256sum "$ZIP_NAME" > "${ZIP_NAME}.sha256"
 
       - name: Создать GitHub Release
