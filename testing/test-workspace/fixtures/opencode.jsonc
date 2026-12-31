@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Пользовательская конфигурация Workspace: установщик её не изменяет.
+  "model": "example/model"
+}

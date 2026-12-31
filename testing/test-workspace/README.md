@@ -4,12 +4,15 @@
 
 ## Фикстуры
 
-| Каталог | Содержимое |
+| Путь | Содержимое |
 |---|---|
-| `fixtures/research/` | Тестовый Vault, Markdown и PDF, SQLite, таксономия |
-| `fixtures/architecture/` | Модели и ADR |
-| `fixtures/development/` | Тестовый код и тесты |
+| `fixtures/opencode.jsonc` | Пользовательская конфигурация OpenCode в корне Workspace |
+| `fixtures/research/` | Тестовый Vault: заметка Markdown |
+| `fixtures/architecture/` | Пример ADR |
+| `fixtures/development/` | Тестовый Python-код и тест |
+
+Фикстуры копируются в отдельный временный каталог перед `toolkit bootstrap`; установщик не должен изменять эти пользовательские файлы.
 
 ## Что проверяется
 
-Bootstrap, повторная установка, Update, конфликтные изменения и сохранность пользовательских файлов.
+Bootstrap, повторная установка, Update, конфликтные изменения и сохранность пользовательских файлов (см. `lifecycle/tests/test_installer.py`).

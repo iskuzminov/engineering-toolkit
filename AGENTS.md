@@ -10,6 +10,7 @@
 - `uv run pytest` — все тесты (`lifecycle/tests`, `research/knowledge-base/tests`; см. `testpaths` в корневом `pyproject.toml`).
 - `uv run pytest <путь>` — один файл, например `uv run pytest lifecycle/tests/test_cli.py`; `-k <имя>` — один тест.
 - `uv run toolkit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`).
+- `uv run toolkit bootstrap <WORKSPACE>`, `update`, `status` — установка/обновление/проверка Workspace; управляются только `.toolkit/` и `.opencode/`, изменённые пользователем файлы пропускаются.
 - Перед коммитом `uv run pytest` должен пройти.
 
 ## Структура

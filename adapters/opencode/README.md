@@ -26,6 +26,13 @@
 
 Проверка: `opencode mcp list`, `opencode plugin list`. Для TinyFish в `permissions` запрещены все инструменты (`tinyfish_*`), кроме `tinyfish_search` и `tinyfish_fetch_content`. На этапе 4 конфигурация переедет в управляемый манифест адаптера.
 
+## Установка в Workspace
+
+`adapters/opencode/manifest.yaml` задаёт `install.directory`, `install.config` и `install.agent_mode`. Установщик:
+- копирует `opencode.json` в `.opencode/opencode.json` (в нём пути к правилам `.toolkit/rules/common.md` и `{env:...}` для секретов);
+- копирует Skills из `core/skills/` в `.opencode/skills/` (OpenCode находит их автоматически);
+- генерирует `.opencode/agents/<имя>.md` из `core/agents/` с `mode: all` и переносит тело без изменений.
+
 ## Ограничения
 
 - Секреты в адаптере и его манифестах не хранятся.
