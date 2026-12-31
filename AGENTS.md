@@ -9,8 +9,10 @@
 - `uv sync` — создать `.venv` и установить рабочие пакеты (корневой `pyproject.toml` — uv workspace).
 - `uv run pytest` — все тесты (`lifecycle/tests`, `research/knowledge-base/tests`; см. `testpaths` в корневом `pyproject.toml`).
 - `uv run pytest <путь>` — один файл, например `uv run pytest lifecycle/tests/test_cli.py`; `-k <имя>` — один тест.
-- `uv run ekit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`; псевдоним `toolkit` сохранён).
-- `uv run ekit bootstrap research --workspace <PATH> [--vault PATH | --vault-name NAME]`, `update`, `status` — установка/обновление/проверка Workspace; профиль `research` устанавливает только агента `researcher`, Vault создаётся только недостающими файлами и не меняется при `update`, изменённые пользователем файлы пропускаются.
+- `ekit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`; псевдоним `toolkit` сохранён).
+- `ekit bootstrap <профиль> --workspace <PATH> [--vault PATH | --vault-name NAME]` — установить Toolkit в существующий каталог; профили: `research` (только агент Researcher), `architecture` (только агент Architect), `development` (только агент Developer). В любом профиле создаётся база знаний (Vault).
+- `ekit init <ПУТЬ> <профиль> [--vault PATH | --vault-name NAME]` — инициализировать новый каталог: скопировать базовые файлы Toolkit и применить профиль. Запускается из терминала до открытия каталога в OpenCode.
+- `ekit update [WORKSPACE]`, `ekit status [WORKSPACE]` — обновить управляемые файлы или показать состояние; изменённые пользователем файлы пропускаются, Vault не перезаписывается.
 - `uv tool install --editable ./lifecycle` — установить `ekit` в `~/.local/bin` для запуска без `uv run`; `uv tool install --editable ./lifecycle --force` — глобально переустановить после изменений зависимостей/состава пакета.
 - Перед коммитом `uv run pytest` должен пройти.
 

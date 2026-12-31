@@ -3,14 +3,7 @@
   "skills": ["core/skills"],
   "instructions": ["core/rules/common.md"],
   "plugins": [
-    "@upstash/context7-opencode@0.2.2",
-    {
-      "package": "@plannotator/opencode@0.29.64",
-      "options": {
-        "workflow": "plan-agent",
-        "planningAgents": ["plan"]
-      }
-    }
+    "@upstash/context7-opencode@0.2.2"
   ],
   "permissions": [
     { "action": "tinyfish_*", "resource": "*", "effect": "deny" },

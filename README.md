@@ -34,10 +34,9 @@ uv run ekit version      # проверка командной строки ус
 
 ```bash
 uv tool install --editable ./lifecycle
-ekit bootstrap research --workspace ../my-workspace --vault-name "База знаний"
-ekit status ../my-workspace
-ekit help
-ekit version
+ekit init ../my-workspace research          # подготовить каталог до открытия в OpenCode
+ekit status ../my-workspace                  # проверить состояние
+ekit version                                 # версия установщика
 ```
 
 Глобальное обновление установленной утилиты после изменений репозитория:
@@ -48,6 +47,15 @@ uv tool list                                    # проверить устан�
 uv tool upgrade toolkit                         # для установки не в editable-режиме
 ekit version
 ```
+
+## Работа внутри OpenCode
+
+После инициализации каталога откройте его в OpenCode. Доступны слэш-команды:
+
+- `/ekit version` — версия установщика
+- `/ekit status` — состояние установки, профиль и Vault
+- `/ekit update` — обновить управляемые файлы (не трогая пользовательские заметки)
+- `/ekit bootstrap research` — применить профиль research к текущему Workspace
 
 ## Документы
 

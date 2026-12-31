@@ -1,0 +1,22 @@
+{
+  "files": {
+    ".opencode/agents/architect.md": "781846763d0f5b66cf558475631964d0c6802adb39139bdfeff594be7a3e5902",
+    ".opencode/opencode.json": "c7c91f854ea0794be9894dec305182998c7e3b367bc40deb94b1000bb444247e",
+    ".opencode/skills/architecture-design/SKILL.md": "11cec41eef9ddcb5d0fdc328821ba592af6161857c291799e4968264f5df5af6",
+    ".opencode/skills/code-review/SKILL.md": "b34b179701da821bf8407c8990bdf4ec376f016d78b10de31f8ae0b1212ed8f5",
+    ".opencode/skills/technical-research/SKILL.md": "28fe03d9a14d67031d4324b4f20e6b07bde0cd34f6b363814090fdd0c57684eb",
+    ".opencode/skills/technical-writing/SKILL.md": "d7d9289ea16b6e8bd2e57b98e81b64c1cf6a8f4f37ab7b94856bcd87bbe010da",
+    ".toolkit/rules/common.md": "06c16db531205614880090227c2c3193a34a19c2db9379d8d927ed94da298aae",
+    ".toolkit/templates/adr.md": "00c3930bdc9cf9d64c7d08b325c36666b302b77265a1451e03be40dd5ecceaaf",
+    ".toolkit/templates/notes/article.md": "9535e5e93c26f13ec5f2e1bea5310f1f272ec924cca99a463b88ed67b3dc896f",
+    ".toolkit/templates/notes/book.md": "7b08e6ec8ac6b97433cb2d36291184571259d78a2edf0bbe201fdc3d448f713a",
+    ".toolkit/templates/notes/dev.md": "a64a85637fb6b282e6495dd5793dc5b02eea07e62a0d5474a1db12770c2fd619",
+    ".toolkit/templates/notes/link.md": "a4ce64c72417ca6fcee123c016630a12c7a53d403e927a5316e377f57ea2c528",
+    ".toolkit/templates/notes/note.md": "437b9950eca919da9791d34c108dc2d9d00a32dab7f5c865b48df217ff5e4180",
+    ".toolkit/templates/notes/research.md": "9839e9af54da93b53e08a67750881754970bd95fc3cf45b92f8a02552d9cd245",
+    ".toolkit/templates/notes/tool.md": "6cfb51a4eaab18451cd61217f1d73bd20facbb49d75ad6529472476f753f48b0"
+  },
+  "profile": "architecture",
+  "toolkit_version": "0.2.1",
+  "vault": ".kbv"
+}

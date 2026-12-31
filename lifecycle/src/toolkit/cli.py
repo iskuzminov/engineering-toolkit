@@ -58,6 +58,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     command_parsers["bootstrap"] = bootstrap
 
+    init = commands.add_parser("init", help="инициализировать новый каталог Toolkit")
+    init.add_argument("workspace", help="путь к каталогу для инициализации")
+    init.add_argument("profile", choices=PROFILE_NAMES, help="профиль Workspace")
+    vault_group = init.add_mutually_exclusive_group()
+    vault_group.add_argument(
+        "--vault",
+        default=None,
+        help="путь к Vault (по умолчанию создаётся в Workspace)",
+    )
+    vault_group.add_argument(
+        "--vault-name",
+        default=None,
+        help=f"имя Vault в Workspace (по умолчанию {DEFAULT_VAULT_NAME})",
+    )
+    command_parsers["init"] = init
+
     for name, help_text in (
         ("update", "обновить управляемые файлы в Workspace"),
         ("status", "показать состояние установки"),
@@ -112,7 +128,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     try:
-        if args.command == "bootstrap":
+        if args.command in ("bootstrap", "init"):
             workspace = Path(args.workspace)
             result = install(
                 workspace,
