@@ -6,7 +6,7 @@
 
 ```bash
 uv tool install --editable ./lifecycle
-ekit bootstrap research --workspace ../my-workspace --vault-name "База знаний"
+ekit init ../my-workspace research
 ekit status ../my-workspace
 ekit help
 ekit version
@@ -30,13 +30,22 @@ ekit version
 |---|---|---|
 | `ekit version` | Показать версию установщика | 1 |
 | `ekit help [КОМАНДА]` | Показать справку по утилите или команде | 5 |
-| `ekit bootstrap research [--workspace PATH] [--vault PATH \| --vault-name NAME]` | Установить Toolkit и инициализировать Vault | 4–5 |
+| `ekit init <ПУТЬ> <профиль> [--vault PATH \| --vault-name NAME]` | Инициализировать новый каталог Toolkit | 4–5 |
+| `ekit bootstrap <профиль> [--workspace PATH] [--vault PATH \| --vault-name NAME]` | Установить Toolkit в существующий каталог | 4–5 |
 | `ekit update [WORKSPACE]` | Обновить управляемые файлы в Workspace | 4 — минимум, 14 — полностью |
 | `ekit status [WORKSPACE]` | Показать состояние установки, профиль и Vault | 4 |
 
-Профиль `bootstrap` обязателен; на этапе 5 доступен только `research`. Профиль `research` устанавливает только агента `researcher` (без `architect` и `developer`). `--workspace` по умолчанию — текущий каталог. Если `--vault` не задан, Vault создаётся в Workspace под именем из `--vault-name` (по умолчанию `.kbv`). `--vault` и `--vault-name` взаимоисключающие.
+Профиль обязателен. Доступные профили:
 
-`bootstrap` можно повторять: он идемпотентен, не перезаписывает файлы, изменённые пользователем, и досоздаёт только отсутствующие файлы Vault. `update` требует уже установленный Toolkit и Vault не изменяет; старый манифест без профиля поддерживается как установка без профиля.
+| Профиль | Агент | Описание |
+|---|---|---|
+| `research` | `researcher` | Исследование материалов и пополнение базы знаний |
+| `architecture` | `architect` | Архитектурные решения, ADR, компромиссы |
+| `development` | `developer` | Разработка, тестирование, Code Review |
+
+В любом профиле создаётся база знаний (Obsidian Vault: коллекции, таксономия, SQLite, пресет с Notebook Navigator и шрифтами). `--workspace` по умолчанию — текущий каталог. Если `--vault` не задан, Vault создаётся в Workspace под именем из `--vault-name` (по умолчанию `.kbv`). `--vault` и `--vault-name` взаимоисключающие.
+
+`init` и `bootstrap` можно повторять: они идемпотентны, не перезаписывают файлы, изменённые пользователем, и досоздают только отсутствующие файлы Vault. `update` требует уже установленный Toolkit и Vault не изменяет; старый манифест без профиля поддерживается как установка без профиля.
 
 ## Плагины Obsidian
 
@@ -56,9 +65,9 @@ Community-плагины (включая **Notebook Navigator**) копирую�
 |---|---|
 | `core/rules/*.md` | `.toolkit/rules/*.md` |
 | `core/templates/*.md` | `.toolkit/templates/*.md` |
-| `research/knowledge-base/src/toolkit_kb/resources/templates/*.md` | `.toolkit/templates/notes/*.md` (профиль `research`) |
+| `research/knowledge-base/src/toolkit_kb/resources/templates/*.md` | `.toolkit/templates/notes/*.md` |
 | `core/skills/*/SKILL.md` | `.opencode/skills/*/SKILL.md` |
-| `core/agents/*.md` + адаптер | `.opencode/agents/*.md` |
+| Агенты выбранного профиля из `core/agents/` + адаптер | `.opencode/agents/*.md` |
 | `adapters/opencode/opencode.json` | `.opencode/opencode.json` |
 
 В Development Environment Toolkit (этот репозиторий) `TOOLKIT_SOURCE` можно задать явно; по умолчанию корень репозитория находится по расположению пакета (рядом должны быть `core/manifest.yaml` и `adapters/opencode/manifest.yaml`).

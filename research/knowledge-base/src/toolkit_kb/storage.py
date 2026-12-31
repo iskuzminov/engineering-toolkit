@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS classification_history (
   relevance REAL, action TEXT, changed_at TEXT
 );
 CREATE TABLE IF NOT EXISTS interest_signals (
-  id TEXT PRIMARY KEY, artifact_id TEXT, kind TEXT, occurred_at TEXT
+  id TEXT PRIMARY KEY, artifact_id TEXT, kind TEXT, strength REAL DEFAULT 1.0, occurred_at TEXT
 );
 CREATE TABLE IF NOT EXISTS topics (
   id TEXT PRIMARY KEY, name TEXT, parent_id TEXT, status TEXT

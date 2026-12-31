@@ -19,3 +19,7 @@ dist/
 # Рабочие файлы
 .DS_Store
 *.log
+
+# Runtime-исключения Toolkit в корне репозитория
+.kbv/
+.toolkit/

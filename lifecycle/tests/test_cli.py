@@ -57,7 +57,7 @@ def test_bootstrap_profile_is_required(capsys):
 
 def test_bootstrap_profile_must_be_known(capsys):
     with pytest.raises(SystemExit) as excinfo:
-        main(["bootstrap", "architecture"])
+        main(["bootstrap", "unknown-profile"])
     assert excinfo.value.code == 2
     assert "invalid choice" in capsys.readouterr().err
 
@@ -81,3 +81,56 @@ def test_research_profile_installs_only_researcher_agent(tmp_path, capsys):
     assert not any(
         rel.startswith(".opencode/agents/developer") for rel in manifest["files"]
     )
+
+
+def test_architecture_profile_installs_only_architect_agent(tmp_path, capsys):
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+
+    assert main(["bootstrap", "architecture", "--workspace", str(workspace)]) == 0
+    capsys.readouterr()
+
+    assert (workspace / ".opencode" / "agents" / "architect.md").is_file()
+    assert not (workspace / ".opencode" / "agents" / "researcher.md").exists()
+    assert not (workspace / ".opencode" / "agents" / "developer.md").exists()
+
+    manifest = json.loads((workspace / MANIFEST_PATH).read_text(encoding="utf-8"))
+    assert ".opencode/agents/architect.md" in manifest["files"]
+    assert not any(
+        rel.startswith(".opencode/agents/researcher") for rel in manifest["files"]
+    )
+    assert not any(
+        rel.startswith(".opencode/agents/developer") for rel in manifest["files"]
+    )
+
+
+def test_development_profile_installs_only_developer_agent(tmp_path, capsys):
+    workspace = tmp_path / "workspace"
+    workspace.mkdir()
+
+    assert main(["bootstrap", "development", "--workspace", str(workspace)]) == 0
+    capsys.readouterr()
+
+    assert (workspace / ".opencode" / "agents" / "developer.md").is_file()
+    assert not (workspace / ".opencode" / "agents" / "researcher.md").exists()
+    assert not (workspace / ".opencode" / "agents" / "architect.md").exists()
+
+    manifest = json.loads((workspace / MANIFEST_PATH).read_text(encoding="utf-8"))
+    assert ".opencode/agents/developer.md" in manifest["files"]
+    assert not any(
+        rel.startswith(".opencode/agents/researcher") for rel in manifest["files"]
+    )
+    assert not any(
+        rel.startswith(".opencode/agents/architect") for rel in manifest["files"]
+    )
+
+
+def test_init_creates_workspace_and_bootstraps(tmp_path, capsys):
+    workspace = tmp_path / "new-workspace"
+
+    assert main(["init", str(workspace), "research"]) == 0
+    out = capsys.readouterr().out
+    assert "Профиль: research" in out
+    assert f"Vault: {workspace}" in out
+    assert (workspace / ".opencode" / "agents" / "researcher.md").is_file()
+    assert (workspace / ".toolkit" / "rules" / "common.md").is_file()

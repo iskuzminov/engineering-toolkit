@@ -24,6 +24,20 @@ PROFILES: dict[str, Profile] = {
         init_vault=True,
         agents=("researcher",),
     ),
+    "architecture": Profile(
+        name="architecture",
+        description="Toolkit Core, OpenCode Adapter и база знаний Architecture",
+        install_kb_templates=True,
+        init_vault=True,
+        agents=("architect",),
+    ),
+    "development": Profile(
+        name="development",
+        description="Toolkit Core, OpenCode Adapter и база знаний Development",
+        install_kb_templates=True,
+        init_vault=True,
+        agents=("developer",),
+    ),
 }
 
 PROFILE_NAMES = tuple(PROFILES)
