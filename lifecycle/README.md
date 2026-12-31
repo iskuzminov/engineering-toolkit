@@ -1,15 +1,22 @@
 # Lifecycle
 
-Установка и обновление Engineering Toolkit в Workspace. Python-пакет `toolkit`, командная строка `toolkit`.
+Установка и обновление Engineering Toolkit в Workspace. Python-пакет `toolkit`, командная строка `engkit` (псевдоним `toolkit` сохранён).
+
+## Установка утилиты
+
+```bash
+uv tool install --editable ./lifecycle
+engkit status ../engineering-toolkit-test-workspace
+```
 
 ## Команды
 
 | Команда | Назначение | Этап дорожной карты |
 |---|---|---|
-| `toolkit version` | Показать версию установщика | 1 |
-| `toolkit bootstrap [WORKSPACE]` | Установить Toolkit в Workspace | 4 |
-| `toolkit update [WORKSPACE]` | Обновить управляемые файлы в Workspace | 4 — минимум, 14 — полностью |
-| `toolkit status [WORKSPACE]` | Показать состояние установки | 4 |
+| `engkit version` | Показать версию установщика | 1 |
+| `engkit bootstrap [WORKSPACE]` | Установить Toolkit в Workspace | 4 |
+| `engkit update [WORKSPACE]` | Обновить управляемые файлы в Workspace | 4 — минимум, 14 — полностью |
+| `engkit status [WORKSPACE]` | Показать состояние установки | 4 |
 
 Если `WORKSPACE` не указан, используется текущий каталог. `bootstrap` можно повторять: он идемпотентен и не перезаписывает файлы, изменённые пользователем. `update` требует уже установленный Toolkit.
 

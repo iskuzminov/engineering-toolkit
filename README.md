@@ -4,7 +4,7 @@
 
 ## Состояние
 
-Этап 4 из 16 дорожной карты: реализованы `toolkit bootstrap`, `update` и `status` с манифестом `.toolkit/manifest.json` и воспроизводимыми фикстурами Test Workspace. База знаний и остальные направления пока не реализованы.
+Этап 4 из 16 дорожной карты: реализованы `engkit bootstrap`, `update` и `status` с манифестом `.toolkit/manifest.json` и воспроизводимыми фикстурами Test Workspace. База знаний и остальные направления пока не реализованы.
 
 ## Структура
 
@@ -27,7 +27,14 @@
 ```bash
 uv sync                 # создать окружение и установить пакеты
 uv run pytest           # тесты
-uv run toolkit version  # проверка командной строки установщика
+uv run engkit version      # проверка командной строки установщика
+```
+
+Утилита `engkit` в текущем проекте (псевдоним `toolkit` сохранён):
+
+```bash
+uv tool install --editable ./lifecycle
+engkit status ../engineering-toolkit-test-workspace
 ```
 
 ## Документы
