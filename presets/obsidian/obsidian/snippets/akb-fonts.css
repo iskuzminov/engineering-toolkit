@@ -1,0 +1,24 @@
+/* AKB: типографика Obsidian
+   Golos Text — интерфейс, IBM Plex Sans — основной текст,
+   JetBrains Mono — код, Source Serif 4 — заголовки. */
+body {
+  --font-interface-theme: "Golos Text", "Segoe UI", sans-serif;
+  --font-text-theme: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-monospace-theme: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.markdown-preview-view h1,
+.markdown-preview-view h2,
+.markdown-preview-view h3,
+.markdown-preview-view h4,
+.markdown-preview-view h5,
+.markdown-preview-view h6,
+.markdown-source-view.mod-cm6 .HyperMD-header-1,
+.markdown-source-view.mod-cm6 .HyperMD-header-2,
+.markdown-source-view.mod-cm6 .HyperMD-header-3,
+.markdown-source-view.mod-cm6 .HyperMD-header-4,
+.markdown-source-view.mod-cm6 .HyperMD-header-5,
+.markdown-source-view.mod-cm6 .HyperMD-header-6 {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 600;
+}

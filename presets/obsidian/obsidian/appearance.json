@@ -1,0 +1,12 @@
+{
+  "showRibbon": false,
+  "cssTheme": "Minimal",
+  "interfaceFontFamily": "Golos Text",
+  "textFontFamily": "IBM Plex Sans",
+  "monospaceFontFamily": "JetBrains Mono",
+  "theme": "obsidian",
+  "baseFontSizeAction": true,
+  "enabledCssSnippets": [
+    "akb-fonts"
+  ]
+}

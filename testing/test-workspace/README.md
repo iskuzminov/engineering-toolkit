@@ -7,12 +7,12 @@
 | Путь | Содержимое |
 |---|---|
 | `fixtures/opencode.jsonc` | Пользовательская конфигурация OpenCode в корне Workspace |
-| `fixtures/research/` | Тестовый Vault: заметка Markdown |
+| `fixtures/research/` | Тестовый Vault: заметка Markdown и пользовательская настройка `.obsidian/appearance.json` |
 | `fixtures/architecture/` | Пример ADR |
 | `fixtures/development/` | Тестовый Python-код и тест |
 
-Фикстуры копируются в отдельный временный каталог перед `ekit bootstrap`; установщик не должен изменять эти пользовательские файлы.
+Фикстуры копируются в отдельный временный каталог перед `ekit bootstrap research`; установщик не должен изменять эти пользовательские файлы.
 
 ## Что проверяется
 
-Bootstrap, повторная установка, Update, конфликтные изменения и сохранность пользовательских файлов (см. `lifecycle/tests/test_installer.py`).
+Bootstrap профиля `research`, инициализация Vault и пресета Obsidian, повторная установка, Update, конфликтные изменения, сохранность пользовательских файлов и неизменность Vault при Update (см. `lifecycle/tests/test_installer.py` и `research/knowledge-base/tests/`).

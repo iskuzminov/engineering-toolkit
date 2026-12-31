@@ -5,6 +5,7 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "pyyaml>=6",
+    "toolkit_kb",
 ]
 dynamic = ["version"]
 

@@ -3,7 +3,9 @@ name = "toolkit_kb"
 description = "База знаний Engineering Toolkit: артефакты, метаданные, таксономия, классификация, скоринг, статистика"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pyyaml>=6",
+]
 dynamic = ["version"]
 
 [build-system]

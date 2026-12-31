@@ -162,11 +162,21 @@ name = "toolkit"
 source = { editable = "lifecycle" }
 dependencies = [
     { name = "pyyaml" },
+    { name = "toolkit-kb" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pyyaml", specifier = ">=6" }]
+requires-dist = [
+    { name = "pyyaml", specifier = ">=6" },
+    { name = "toolkit-kb", editable = "research/knowledge-base" },
+]
 
 [[package]]
 name = "toolkit-kb"
 source = { editable = "research/knowledge-base" }
+dependencies = [
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pyyaml", specifier = ">=6" }]

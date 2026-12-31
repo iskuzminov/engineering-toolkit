@@ -10,8 +10,8 @@
 - `uv run pytest` — все тесты (`lifecycle/tests`, `research/knowledge-base/tests`; см. `testpaths` в корневом `pyproject.toml`).
 - `uv run pytest <путь>` — один файл, например `uv run pytest lifecycle/tests/test_cli.py`; `-k <имя>` — один тест.
 - `uv run ekit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`; псевдоним `toolkit` сохранён).
-- `uv run ekit bootstrap <WORKSPACE>`, `update`, `status` — установка/обновление/проверка Workspace; управляются только `.toolkit/` и `.opencode/`, изменённые пользователем файлы пропускаются.
-- `uv tool install --editable ./lifecycle` — установить `ekit` в `~/.local/bin` для запуска без `uv run`.
+- `uv run ekit bootstrap research --workspace <PATH> [--vault PATH | --vault-name NAME]`, `update`, `status` — установка/обновление/проверка Workspace; профиль `research` устанавливает только агента `researcher`, Vault создаётся только недостающими файлами и не меняется при `update`, изменённые пользователем файлы пропускаются.
+- `uv tool install --editable ./lifecycle` — установить `ekit` в `~/.local/bin` для запуска без `uv run`; `uv tool install --editable ./lifecycle --force` — глобально переустановить после изменений зависимостей/состава пакета.
 - Перед коммитом `uv run pytest` должен пройти.
 
 ## Структура
@@ -26,7 +26,7 @@
 
 ## Версии
 
-- Пакет `toolkit` реализует CLI `ekit` (`version`, `bootstrap`, `update`, `status`); пакет `toolkit_kb` пока пуст.
+- Пакет `toolkit` реализует CLI `ekit` (`version`, `bootstrap research`, `update`, `status`); профиль `research` устанавливает только агента `researcher`; пакет `toolkit_kb` содержит фундамент базы знаний (Vault, таксономия, SQLite, метаданные, шаблоны).
 - Версия пакета хранится только в `__init__.py` (`__version__`), `pyproject.toml` берёт её через hatch — менять нужно `__init__.py`.
 - Остальные компоненты (сейчас `core`, `adapters/opencode`, пресеты) имеют `manifest.yaml` с `name`, `version`, `description`; строки в кавычках.
 
@@ -36,7 +36,7 @@
 - Ветка по умолчанию сейчас — `master` (хотя `docs/conventions.md` называет её `main`); ветки `feat/`, `fix/`, `docs/`, `chore/`; коммит `тип(область): что сделано` на русском, один логический шаг — один коммит.
 - Новые решения (DEC-01…DEC-12, `docs/01-engineering-toolkit.md`) и изменения соглашений согласовывать с пользователем перед внедрением.
 - Секреты не коммитить (`.env`, `*.local.json` в `.gitignore`); через переменные окружения и ссылки `{env:ИМЯ}`.
-- Изменения идут только из Toolkit в Workspace (каталоги `.toolkit/`, `.opencode/`); пользовательские файлы, включая `opencode.jsonc`, не перезаписываются.
+- Изменения идут только из Toolkit в Workspace (каталоги `.toolkit/`, `.opencode/`); `bootstrap research` дополнительно создаёт или дополняет Vault базы знаний (по умолчанию `.kbv/`), не перезаписывая существующие файлы. Пользовательские файлы, включая `opencode.jsonc`, не перезаписываются.
 - `testing/test-workspace/` содержит только фикстуры; сам Test Workspace создаётся вне репозитория.
 
 ## Development Environment

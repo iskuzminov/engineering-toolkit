@@ -1,0 +1,422 @@
+# Начальная эволюционная таксономия. Не является закрытым перечнем тем.
+# Новые темы сначала создаются со status: candidate.
+version: 1
+topics:
+- id: system-design
+  name: Системный дизайн
+  parent_id: null
+  status: active
+  description: Проектирование систем целиком с учётом требований, нагрузок и компромиссов
+- id: capacity-planning
+  name: Оценка нагрузки и ёмкости
+  parent_id: system-design
+  status: active
+  description: Расчёт трафика, ресурсов и пределов масштабирования
+- id: architecture-tradeoffs
+  name: Архитектурные компромиссы
+  parent_id: system-design
+  status: active
+  description: Выбор решений по характеристикам качества, стоимости и сложности
+- id: api-design
+  name: Проектирование API
+  parent_id: system-design
+  status: active
+  description: Контракты API, версионирование, REST и RPC
+- id: scalability
+  name: Масштабируемость
+  parent_id: system-design
+  status: active
+  description: Горизонтальное и вертикальное масштабирование, балансировка
+- id: software-architecture
+  name: Программная архитектура
+  parent_id: null
+  status: active
+  description: Структура программных систем и способы их эволюции
+- id: architecture-styles
+  name: Архитектурные стили
+  parent_id: software-architecture
+  status: active
+  description: Микросервисы, модульный монолит, слоистая и гексагональная архитектура
+- id: architecture-patterns
+  name: Архитектурные паттерны
+  parent_id: software-architecture
+  status: active
+  description: Повторяемые архитектурные решения
+- id: cqrs
+  name: CQRS
+  parent_id: architecture-patterns
+  status: active
+  description: Разделение моделей команд и запросов
+- id: event-sourcing
+  name: Event Sourcing
+  parent_id: architecture-patterns
+  status: active
+  description: Хранение состояния через последовательность событий
+- id: saga
+  name: Saga
+  parent_id: architecture-patterns
+  status: active
+  description: Координация распределённых бизнес-транзакций
+- id: architecture-documentation
+  name: Архитектурное моделирование и документация
+  parent_id: software-architecture
+  status: active
+  description: C4, ADR, architecture-as-code и диаграммы
+- id: domain-modeling
+  name: Предметное моделирование
+  parent_id: null
+  status: active
+  description: Моделирование бизнес-домена и границ ответственности
+- id: ddd
+  name: Domain-Driven Design
+  parent_id: domain-modeling
+  status: active
+  description: Стратегическое и тактическое предметное проектирование
+- id: bounded-context
+  name: Bounded Context
+  parent_id: ddd
+  status: active
+  description: Границы моделей и контекстов
+- id: aggregates
+  name: Агрегаты
+  parent_id: ddd
+  status: active
+  description: Границы согласованности и инварианты
+- id: event-storming
+  name: Event Storming
+  parent_id: ddd
+  status: active
+  description: Совместное исследование процессов и доменных событий
+- id: distributed-systems
+  name: Распределённые системы
+  parent_id: null
+  status: active
+  description: Фундаментальные свойства систем из взаимодействующих узлов
+- id: consistency
+  name: Согласованность данных
+  parent_id: distributed-systems
+  status: active
+  description: Модели согласованности и компромиссы доступности
+- id: replication
+  name: Репликация и разделение данных
+  parent_id: distributed-systems
+  status: active
+  description: Репликация, партиционирование и шардинг
+- id: consensus
+  name: Консенсус и координация
+  parent_id: distributed-systems
+  status: active
+  description: Raft, выбор лидера, распределённая координация
+- id: distributed-transactions
+  name: Распределённые транзакции
+  parent_id: distributed-systems
+  status: active
+  description: Атомарность и согласованность между компонентами
+- id: fault-tolerance
+  name: Отказоустойчивость
+  parent_id: distributed-systems
+  status: active
+  description: Работа при частичных отказах и сетевых разделениях
+- id: integration
+  name: Интеграционная и событийная архитектура
+  parent_id: null
+  status: active
+  description: Обмен данными и событиями между системами
+- id: service-communication
+  name: Межсервисное взаимодействие
+  parent_id: integration
+  status: active
+  description: Синхронные и асинхронные контракты, gRPC и messaging
+- id: event-driven
+  name: Событийная архитектура
+  parent_id: integration
+  status: active
+  description: Модели событий и реактивного взаимодействия
+- id: messaging
+  name: Обработка сообщений
+  parent_id: integration
+  status: active
+  description: Брокеры, очереди, потоки и обработчики
+- id: delivery-guarantees
+  name: Гарантии доставки сообщений
+  parent_id: messaging
+  status: active
+  description: At-most-once, at-least-once, exactly-once и границы гарантий
+  aliases:
+  - message delivery semantics
+- id: idempotent-processing
+  name: Идемпотентная обработка
+  parent_id: messaging
+  status: active
+  description: Повторная обработка сообщений без нежелательных эффектов
+- id: stream-processing
+  name: Потоковая обработка
+  parent_id: messaging
+  status: active
+  description: Непрерывные вычисления над потоками событий
+- id: cdc
+  name: Change Data Capture
+  parent_id: integration
+  status: active
+  description: Передача изменений данных из источников
+- id: data-architecture
+  name: Архитектура данных
+  parent_id: null
+  status: active
+  description: Моделирование, хранение, доступ и аналитическая обработка данных
+- id: relational-databases
+  name: Реляционные базы данных
+  parent_id: data-architecture
+  status: active
+  description: SQL, транзакции, индексы и схемы
+- id: nosql
+  name: NoSQL и распределённые БД
+  parent_id: data-architecture
+  status: active
+  description: Документные, key-value и ширококолоночные хранилища
+- id: graph-databases
+  name: Графовые базы данных
+  parent_id: data-architecture
+  status: active
+  description: Графовые модели, обходы и запросы
+- id: data-platforms
+  name: Аналитические платформы
+  parent_id: data-architecture
+  status: active
+  description: Data Warehouse, Lakehouse, Data Mesh
+- id: cloud-platform
+  name: Облачная и платформенная инженерия
+  parent_id: null
+  status: active
+  description: Инфраструктура и платформы для развёртывания и эксплуатации
+- id: containers-orchestration
+  name: Контейнеры и оркестрация
+  parent_id: cloud-platform
+  status: active
+  description: Контейнеризация и Kubernetes
+- id: faas
+  name: Function as a Service
+  parent_id: cloud-platform
+  status: active
+  description: Развёртывание и выполнение функций по запросу, OpenFaaS, Knative
+- id: infrastructure-as-code
+  name: Infrastructure as Code
+  parent_id: cloud-platform
+  status: active
+  description: Декларативное управление инфраструктурой
+- id: gitops
+  name: GitOps и поставка
+  parent_id: cloud-platform
+  status: active
+  description: Декларативная доставка изменений через Git
+- id: reliability
+  name: Надёжность и эксплуатация
+  parent_id: null
+  status: active
+  description: Эксплуатационные характеристики и поддержание качества сервиса
+- id: sre
+  name: Site Reliability Engineering
+  parent_id: reliability
+  status: active
+  description: SLO, error budget и инженерия надёжности
+- id: observability
+  name: Наблюдаемость
+  parent_id: reliability
+  status: active
+  description: Вывод внутреннего состояния системы из телеметрии
+- id: metrics
+  name: Метрики и инструментирование
+  parent_id: observability
+  status: active
+  description: Метрики, Micrometer и Prometheus
+- id: tracing
+  name: Distributed Tracing
+  parent_id: observability
+  status: active
+  description: Трассировка запросов между сервисами
+- id: logging
+  name: Логирование
+  parent_id: observability
+  status: active
+  description: Структурированные логи и корреляция событий
+- id: incident-management
+  name: Управление инцидентами
+  parent_id: reliability
+  status: active
+  description: Реагирование, postmortem и восстановление
+- id: security
+  name: Безопасность программных систем
+  parent_id: null
+  status: active
+  description: Защита приложений, данных и инфраструктуры
+- id: identity-access
+  name: Идентификация и доступ
+  parent_id: security
+  status: active
+  description: IAM, OAuth 2.0, OpenID Connect
+- id: threat-modeling
+  name: Моделирование угроз
+  parent_id: security
+  status: active
+  description: Анализ угроз и поверхностей атаки
+- id: zero-trust
+  name: Zero Trust
+  parent_id: security
+  status: active
+  description: Проверка доступа без доверия к сетевому расположению
+- id: software-supply-chain
+  name: Безопасность цепочки поставки
+  parent_id: security
+  status: active
+  description: Зависимости, сборки и артефакты поставки
+- id: software-engineering
+  name: Инженерия программного обеспечения
+  parent_id: null
+  status: active
+  description: Практики разработки, сопровождения и контроля качества
+- id: testing
+  name: Тестирование
+  parent_id: software-engineering
+  status: active
+  description: Модульное, интеграционное и контрактное тестирование
+- id: refactoring
+  name: Рефакторинг
+  parent_id: software-engineering
+  status: active
+  description: Изменение внутренней структуры без изменения внешнего поведения
+- id: technical-debt
+  name: Технический долг
+  parent_id: software-engineering
+  status: active
+  description: Управление накопленными инженерными компромиссами
+- id: delivery
+  name: CI/CD
+  parent_id: software-engineering
+  status: active
+  description: Сборка, проверка и доставка программного обеспечения
+- id: ai-engineering
+  name: AI Engineering
+  parent_id: null
+  status: active
+  description: Проектирование и эксплуатация интеллектуальных приложений
+- id: llm-applications
+  name: LLM-приложения
+  parent_id: ai-engineering
+  status: active
+  description: Интеграция больших языковых моделей в приложения
+- id: rag
+  name: Retrieval-Augmented Generation
+  parent_id: ai-engineering
+  status: active
+  description: Генерация с извлечением внешних знаний
+- id: ai-agents
+  name: AI-агенты
+  parent_id: ai-engineering
+  status: active
+  description: Агентные системы, инструменты и планирование
+- id: multi-agent
+  name: Мультиагентные системы
+  parent_id: ai-agents
+  status: active
+  description: Взаимодействие и координация нескольких агентов
+- id: agent-orchestration
+  name: Оркестрация агентов
+  parent_id: ai-agents
+  status: active
+  description: Потоки управления, состояния и вызовы инструментов
+- id: ai-evaluation
+  name: Оценка качества AI
+  parent_id: ai-engineering
+  status: active
+  description: Оценка ответов, тестовые наборы и наблюдаемость AI
+- id: computer-science
+  name: Алгоритмы и Computer Science
+  parent_id: null
+  status: active
+  description: Фундаментальные алгоритмы и устройство вычислительных систем
+- id: algorithms
+  name: Алгоритмы
+  parent_id: computer-science
+  status: active
+  description: Поиск, сортировка, графовые и оптимизационные алгоритмы
+- id: data-structures
+  name: Структуры данных
+  parent_id: computer-science
+  status: active
+  description: Деревья, хеш-таблицы, фильтры и графы
+- id: concurrency
+  name: Конкурентность и параллелизм
+  parent_id: computer-science
+  status: active
+  description: Потоки, синхронизация, actor model и управление состоянием
+- id: networking
+  name: Компьютерные сети
+  parent_id: computer-science
+  status: active
+  description: TCP/IP, маршрутизация и сетевые протоколы
+- id: gossip-dissemination
+  name: Gossip Dissemination
+  parent_id: software-architecture
+  status: active
+  description: Протокол сплетен для распространения данных
+- id: micro-frontends
+  name: Micro Frontends
+  parent_id: architecture-styles
+  status: active
+  description: Разделение фронтенда на независимо разрабатываемые и развёртываемые приложения
+    по бизнес-направлениям
+
+- id: java
+  name: Java
+  parent_id: null
+  status: active
+  description: 'Экосистема Java/JVM: язык, платформа, фреймворки (Spring и др.).'
+- id: containers
+  name: Контейнеры
+  parent_id: null
+  status: active
+  description: 'Контейнеризация и оркестрация: Docker, OCI-образы, runtime-окружения.'
+
+- id: spring-framework
+  name: Spring Framework
+  parent_id: java
+  status: active
+  description: 'Экосистема Spring: Boot, Data, Security, AI и интеграция с JVM-стеком.'
+  aliases: [Spring, Spring Boot, Spring AI, Spring Framework]
+- id: kubernetes
+  name: Kubernetes
+  parent_id: containers
+  status: candidate
+  description: 'Оркестрация контейнеров: кластеры, поды, сервисы, декларативное развёртывание.'
+  aliases:
+  - K8s
+  - Кубернетес
+- id: web-automation
+  name: Веб-автоматизация
+  parent_id: ai-agents
+  status: candidate
+  description: Автоматизация действий в вебе, браузерные сессии, поиск и извлечение
+    данных с веб-страниц для AI-агентов
+  aliases:
+  - web agents
+  - browser automation
+  - web scraping
+  - browser sessions
+  - web automation
+- id: microservices
+  name: Микросервисы
+  parent_id: architecture-styles
+  status: candidate
+  description: Архитектурный стиль распределённых систем на независимых сервисах
+  aliases:
+  - microservice architecture
+- id: diagramy-i-vizualizatsiya
+  name: Диаграммы и визуализация
+  parent_id: null
+  status: candidate
+  description: Инструменты и подходы для создания диаграмм, схем и визуализаций из текста/кода
+    (diagrams-as-code), включая Mermaid, GraphQL-аналоги и генераторы схем.
+  aliases:
+  - diagrams-as-code
+  - визуализация
+  - диаграммы

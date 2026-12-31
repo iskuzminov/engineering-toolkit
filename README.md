@@ -4,7 +4,7 @@
 
 ## Состояние
 
-Этап 4 из 16 дорожной карты: реализованы `ekit bootstrap`, `update` и `status` с манифестом `.toolkit/manifest.json` и воспроизводимыми фикстурами Test Workspace. База знаний и остальные направления пока не реализованы.
+Этап 5 из 16 дорожной карты: реализованы профиль `research` (`ekit bootstrap research`), установка Core и OpenCode Adapter, инициализация Vault базы знаний (структура коллекций, `.kb/`, таксономия, SQLite, пресет Obsidian и шаблоны заметок). Импорт и операции с артефактами — следующий этап.
 
 ## Структура
 
@@ -34,7 +34,19 @@ uv run ekit version      # проверка командной строки ус
 
 ```bash
 uv tool install --editable ./lifecycle
-ekit status ../engineering-toolkit-test-workspace
+ekit bootstrap research --workspace ../my-workspace --vault-name "База знаний"
+ekit status ../my-workspace
+ekit help
+ekit version
+```
+
+Глобальное обновление установленной утилиты после изменений репозитория:
+
+```bash
+uv tool install --editable ./lifecycle --force  # переустановить после изменения зависимостей/состава пакета
+uv tool list                                    # проверить установленный пакет toolkit и команды ekit/toolkit
+uv tool upgrade toolkit                         # для установки не в editable-режиме
+ekit version
 ```
 
 ## Документы

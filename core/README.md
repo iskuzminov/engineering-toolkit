@@ -9,7 +9,7 @@
 | `agents/` | `researcher`, `architect`, `developer` — роли и границы ответственности |
 | `skills/` | `technical-research`, `architecture-design`, `technical-writing`, `code-review` в формате `SKILL.md` |
 | `rules/` | `common.md` — общие правила агентов |
-| `templates/` | `artifact-note.md` — заметка базы знаний, `adr.md` — архитектурное решение |
+| `templates/` | `adr.md` — архитектурное решение; шаблоны заметок базы знаний принадлежат Research Toolkit |
 
 ## Границы
 

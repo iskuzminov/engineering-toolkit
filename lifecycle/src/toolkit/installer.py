@@ -1,4 +1,4 @@
-"""Установка Toolkit Core и OpenCode Adapter в Workspace."""
+"""Установка Toolkit Core, OpenCode Adapter и профилей в Workspace."""
 
 from __future__ import annotations
 
@@ -11,10 +11,14 @@ from pathlib import Path
 import yaml
 
 from toolkit import __version__
+from toolkit.profiles import PROFILE_NAMES, get_profile
+from toolkit_kb.templates import TEMPLATES_DIR
+from toolkit_kb.vault import init_vault
 
 TOOLKIT_DIR = ".toolkit"
 MANIFEST_NAME = "manifest.json"
 MANIFEST_PATH = f"{TOOLKIT_DIR}/{MANIFEST_NAME}"
+DEFAULT_VAULT_NAME = ".kbv"
 
 
 class ToolkitNotInstalledError(RuntimeError):
@@ -105,17 +109,58 @@ def _collect_adapter_settings(source_root: Path) -> tuple[Path, str, str, str]:
     return adapter_dir, target_dir, config_name, agent_mode
 
 
-def collect_managed_files(source_root: Path | None = None) -> dict[str, bytes]:
-    """Собрать все управляемые файлы Toolkit для установки в Workspace."""
+def _collect_note_templates() -> dict[str, bytes]:
+    """Собрать шаблоны заметок базы знаний для профиля."""
+    return {
+        f"{TOOLKIT_DIR}/templates/notes/{path.name}": path.read_bytes()
+        for path in sorted(TEMPLATES_DIR.glob("*.md"))
+    }
+
+
+def _collect_agent_files(source_root: Path, target_dir: str, agent_mode: str) -> dict[str, bytes]:
+    """Собрать определения агентов OpenCode из переносимых файлов Core."""
+    core = source_root / "core"
+    files: dict[str, bytes] = {}
+
+    for path in sorted((core / "agents").glob("*.md")):
+        files[f"{target_dir}/agents/{path.name}"] = _render_opencode_agent(path, agent_mode)
+
+    return files
+
+
+def collect_managed_files(
+    source_root: Path | None = None,
+    profile: str | None = None,
+) -> dict[str, bytes]:
+    """Собрать управляемые файлы Toolkit для установки в Workspace."""
     root = source_root or find_source_root()
     adapter_dir, target_dir, config_name, agent_mode = _collect_adapter_settings(root)
 
     files = _collect_core_files(root, target_dir)
 
-    for path in sorted((root / "core" / "agents").glob("*.md")):
-        files[f"{target_dir}/agents/{path.name}"] = _render_opencode_agent(path, agent_mode)
+    profile_config = None
+    if profile is not None:
+        profile_config = get_profile(profile)
+        agent_names = profile_config.agents
+    else:
+        agent_names = None
+
+    if agent_names is None:
+        # Все агенты по умолчанию (без профиля или профиль без ограничения).
+        files.update(_collect_agent_files(root, target_dir, agent_mode))
+    else:
+        agent_dir = root / "core" / "agents"
+        for name in agent_names:
+            path = agent_dir / f"{name}.md"
+            if not path.is_file():
+                raise ValueError(f"Агент профиля не найден: {path}")
+            files[f"{target_dir}/agents/{path.name}"] = _render_opencode_agent(path, agent_mode)
 
     files[f"{target_dir}/{config_name}"] = (adapter_dir / config_name).read_bytes()
+
+    if profile_config is not None and profile_config.install_kb_templates:
+        files.update(_collect_note_templates())
+
     return files
 
 
@@ -139,9 +184,43 @@ class InstallResult:
 
     toolkit_version: str
     workspace: Path
+    profile: str | None = None
+    vault: Path | None = None
+    vault_created: list[str] = field(default_factory=list)
     written: list[str] = field(default_factory=list)
     removed: list[str] = field(default_factory=list)
     conflicts: list[str] = field(default_factory=list)
+
+
+def _resolve_vault_path(
+    workspace: Path,
+    vault_path: Path | None,
+    vault_name: str | None,
+) -> Path:
+    """Определить путь к Vault по явному пути или имени в Workspace."""
+    if vault_path is not None:
+        target = Path(vault_path).expanduser()
+        return target.resolve()
+    name = vault_name or DEFAULT_VAULT_NAME
+    if not name or name in (".", "..") or Path(name).name != name:
+        raise ValueError(f"Некорректное имя хранилища: {name}")
+    return (workspace / name).resolve()
+
+
+def _vault_ref(vault: Path, workspace: Path) -> str:
+    """Сохранить путь Vault относительно Workspace, если он внутри него."""
+    try:
+        return vault.relative_to(workspace).as_posix()
+    except ValueError:
+        return str(vault)
+
+
+def _resolve_stored_vault(workspace: Path, stored: str) -> Path:
+    """Преобразовать путь Vault из манифеста в абсолютный."""
+    path = Path(stored)
+    if path.is_absolute():
+        return path
+    return (workspace / path).resolve()
 
 
 def install(
@@ -149,16 +228,40 @@ def install(
     source_root: Path | None = None,
     *,
     require_existing: bool = False,
+    profile: str | None = None,
+    vault_path: Path | None = None,
+    vault_name: str | None = None,
 ) -> InstallResult:
     """Установить или обновить управляемые файлы Workspace."""
-    workspace = workspace.resolve()
+    workspace = Path(workspace).expanduser().resolve()
     old_manifest = load_manifest(workspace)
     if require_existing and old_manifest is None:
         raise ToolkitNotInstalledError(f"Toolkit не установлен в {workspace}")
 
+    if require_existing:
+        profile = old_manifest.get("profile") if old_manifest else None
+    else:
+        if profile is None:
+            raise ValueError("Не указан профиль установки.")
+        get_profile(profile)
+
+    root = source_root or find_source_root()
+    result = InstallResult(toolkit_version=__version__, workspace=workspace, profile=profile)
+    stored_vault = old_manifest.get("vault") if old_manifest else None
+
+    if profile is not None and get_profile(profile).init_vault:
+        if require_existing:
+            if isinstance(stored_vault, str) and stored_vault:
+                result.vault = _resolve_stored_vault(workspace, stored_vault)
+        else:
+            target_vault = _resolve_vault_path(workspace, vault_path, vault_name)
+            preset_dir = root / "presets" / "obsidian"
+            vault_result = init_vault(target_vault, preset_dir=preset_dir)
+            result.vault = vault_result.vault_path
+            result.vault_created = vault_result.created
+
     old_files: dict[str, str] = dict(old_manifest.get("files", {})) if old_manifest else {}
-    desired = collect_managed_files(source_root)
-    result = InstallResult(toolkit_version=__version__, workspace=workspace)
+    desired = collect_managed_files(root, profile)
     managed: dict[str, str] = {}
 
     for rel_path, content in sorted(desired.items()):
@@ -187,7 +290,13 @@ def install(
         else:
             result.conflicts.append(rel_path)
 
-    manifest = {"toolkit_version": __version__, "files": managed}
+    manifest: dict = {"toolkit_version": __version__, "files": managed}
+    if profile is not None:
+        manifest["profile"] = profile
+    if result.vault is not None:
+        manifest["vault"] = _vault_ref(result.vault, workspace)
+    elif isinstance(stored_vault, str) and stored_vault:
+        manifest["vault"] = stored_vault
     manifest_path = workspace / MANIFEST_PATH
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(
@@ -205,12 +314,23 @@ class FileStatus:
     state: str
 
 
-def get_status(workspace: Path) -> tuple[str, list[FileStatus]] | None:
-    """Вернуть версию установленного Toolkit и состояния файлов."""
-    workspace = workspace.resolve()
+@dataclass
+class InstallStatus:
+    """Состояние установки Toolkit в Workspace."""
+
+    toolkit_version: str
+    profile: str | None
+    vault: Path | None
+    files: list[FileStatus]
+
+
+def get_status(workspace: Path) -> InstallStatus | None:
+    """Вернуть версию установленного Toolkit, профиль и состояния файлов."""
+    workspace = Path(workspace).expanduser().resolve()
     manifest = load_manifest(workspace)
     if manifest is None:
         return None
+
     statuses: list[FileStatus] = []
     for rel_path, expected_hash in sorted(manifest["files"].items()):
         target = workspace / rel_path
@@ -221,4 +341,15 @@ def get_status(workspace: Path) -> tuple[str, list[FileStatus]] | None:
         else:
             state = "modified"
         statuses.append(FileStatus(rel_path, state))
-    return str(manifest.get("toolkit_version", "")), statuses
+
+    vault = None
+    stored_vault = manifest.get("vault")
+    if isinstance(stored_vault, str) and stored_vault:
+        vault = _resolve_stored_vault(workspace, stored_vault)
+
+    return InstallStatus(
+        toolkit_version=str(manifest.get("toolkit_version", "")),
+        profile=manifest.get("profile"),
+        vault=vault,
+        files=statuses,
+    )
