@@ -68,7 +68,7 @@
 
 ### Структура Vault и инициализация
 
-- Vault создаётся профилем `research`: `ekit bootstrap research [--workspace PATH] [--vault PATH | --vault-name NAME]`.
+- Vault создаётся профилем `research`: `supertool bootstrap research [--workspace PATH] [--vault PATH | --vault-name NAME]`.
 - Если `--vault` не задан, Vault создаётся в Workspace под именем из `--vault-name` (по умолчанию `.kbv`).
 - Каталоги коллекций: `Books`, `Researches`, `Articles`, `Links`, `Tools`, `Devs`, `Notes`.
 - Служебный каталог `.kb/` хранит `taxonomy.yaml` (копию оригинала «Таксономия.yaml» v1) и `kb.sqlite3` со схемой базы знаний.
@@ -118,7 +118,7 @@
 
 Этап 5 KB Foundation реализован в Python-пакете `toolkit_kb`: `vault` (раскладка и инициализация Vault), `taxonomy` (загрузка и валидация таксономии), `storage` (схема SQLite и проекция тем), `metadata` (frontmatter: parse/validate/render), `templates` (шаблоны заметок).
 
-Этап 6 Artifact Management реализован: модуль `artifact` (создание, чтение, поиск, связи артефактов), модуль `scoring` (Hot/Recent/Stable Interest), CLI `ekit-kb` (таксономия, скорринг, артефакты, статус). CRUD артефактов, история и синхронизация YAML ↔ SQLite — часть этапа 6.
+Этап 6 Artifact Management реализован: модуль `artifact` (создание, чтение, поиск, связи артефактов), модуль `scoring` (Hot/Recent/Stable Interest), CLI `toolkit-kb` (таксономия, скорринг, артефакты, статус). CRUD артефактов, история и синхронизация YAML ↔ SQLite — часть этапа 6.
 
 Бизнес-операции доступны в двух режимах:
 

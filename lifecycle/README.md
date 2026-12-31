@@ -1,15 +1,15 @@
 # Lifecycle
 
-Установка и обновление Engineering Toolkit в Workspace. Python-пакет `toolkit`, командная строка `ekit` (псевдоним `toolkit` сохранён).
+Установка и обновление Engineering Toolkit в Workspace. Python-пакет `supertool`, командная строка `supertool`.
 
 ## Установка утилиты
 
 ```bash
 uv tool install --editable ./lifecycle
-ekit init ../my-workspace research
-ekit status ../my-workspace
-ekit help
-ekit version
+supertool init ../my-workspace research
+supertool status ../my-workspace
+supertool help
+supertool version
 ```
 
 ## Глобальное обновление
@@ -19,21 +19,21 @@ ekit version
 ```bash
 uv tool install --editable ./lifecycle --force
 uv tool list
-ekit version
+supertool version
 ```
 
-Если пакет установлен не в editable-режиме, обновление выполняется командой `uv tool upgrade toolkit` (имя установленного пакета — `toolkit`, команды — `ekit` и `toolkit`). Если каталог с командами не входит в `PATH`, поможет `uv tool update-shell`.
+Если пакет установлен не в editable-режиме, обновление выполняется командой `uv tool upgrade supertool` (имя установленного пакета — `supertool`, команда — `supertool`). Если каталог с командами не входит в `PATH`, поможет `uv tool update-shell`.
 
 ## Команды
 
 | Команда | Назначение | Этап дорожной карты |
 |---|---|---|
-| `ekit version` | Показать версию установщика | 1 |
-| `ekit help [КОМАНДА]` | Показать справку по утилите или команде | 5 |
-| `ekit init <ПУТЬ> <профиль> [--vault PATH \| --vault-name NAME]` | Инициализировать новый каталог Toolkit | 4–5 |
-| `ekit bootstrap <профиль> [--workspace PATH] [--vault PATH \| --vault-name NAME]` | Установить Toolkit в существующий каталог | 4–5 |
-| `ekit update [WORKSPACE]` | Обновить управляемые файлы в Workspace | 4 — минимум, 14 — полностью |
-| `ekit status [WORKSPACE]` | Показать состояние установки, профиль и Vault | 4 |
+| `supertool version` | Показать версию установщика | 1 |
+| `supertool help [КОМАНДА]` | Показать справку по утилите или команде | 5 |
+| `supertool init <ПУТЬ> <профиль> [--vault PATH \\| --vault-name NAME]` | Инициализировать новый каталог Toolkit | 4–5 |
+| `supertool bootstrap <профиль> [--workspace PATH] [--vault PATH \\| --vault-name NAME]` | Установить Toolkit в существующий каталог | 4–5 |
+| `supertool update [WORKSPACE]` | Обновить управляемые файлы в Workspace | 4 — минимум, 14 — полностью |
+| `supertool status [WORKSPACE]` | Показать состояние установки, профиль и Vault | 4 |
 
 Профиль обязателен. Доступные профили:
 
@@ -43,7 +43,7 @@ ekit version
 | `architecture` | `architect` | Архитектурные решения, ADR, компромиссы |
 | `development` | `developer` | Разработка, тестирование, Code Review |
 
-В любом профиле создаётся база знаний (Obsidian Vault: коллекции, таксономия, SQLite, пресет с Notebook Navigator и шрифтами). `--workspace` по умолчанию — текущий каталог. Если `--vault` не задан, Vault создаётся в Workspace под именем из `--vault-name` (по умолчанию `.kbv`). `--vault` и `--vault-name` взаимоисключающие.
+В любом профиле создаётся база знаний (Obsidian Vault: коллекции, таксономия, SQLite, пресет с Notebook Navigator и шрифтами). `--workspace` по умолчанию — текущий каталог. Если `--vault` не задан, Vault создаётся в Workspace под именем из `--vault-name` (по умолчанию `.kbv`). Если указан путь к существующей базе знаний, она подключается без копирования и перезаписи пользовательских файлов. `--vault` и `--vault-name` взаимоисключающие.
 
 `init` и `bootstrap` можно повторять: они идемпотентны, не перезаписывают файлы, изменённые пользователем, и досоздают только отсутствующие файлы Vault. `update` требует уже установленный Toolkit и Vault не изменяет; старый манифест без профиля поддерживается как установка без профиля.
 
@@ -54,7 +54,7 @@ Community-плагины (включая **Notebook Navigator**) копирую�
 ## Правила
 
 - Изменяются только управляемые файлы: каталоги `.toolkit/` и `.opencode/` в Workspace.
-- `.toolkit/` хранит манифест установки `manifest.json`: версию Toolkit, профиль, путь к Vault, список файлов и их SHA-256. По нему `update` и `status` распознают файлы, изменённые пользователем.
+- `.toolkit/` хранит манифест установки `manifest.json`: версию Toolkit, версию supertool, профиль, путь к Vault, список файлов и их SHA-256. По нему `update` и `status` распознают файлы, изменённые пользователем.
 - Пользовательские файлы не перезаписываются. Файл, содержимое которого отличается от манифеста, пропускается с предупреждением.
 - Устаревшие управляемые файлы удаляются при `update`, только если пользователь их не менял.
 - Vault — пользовательские данные: `bootstrap` создаёт только отсутствующее, а `update` его не трогает.

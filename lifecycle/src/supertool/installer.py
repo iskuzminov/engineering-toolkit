@@ -5,13 +5,17 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
+import tempfile
+import urllib.request
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import yaml
 
-from toolkit import __version__
-from toolkit.profiles import PROFILE_NAMES, get_profile
+from supertool import __version__
+from supertool.profiles import PROFILE_NAMES, get_profile
 from toolkit_kb.templates import TEMPLATES_DIR
 from toolkit_kb.vault import init_vault
 
@@ -20,13 +24,55 @@ MANIFEST_NAME = "manifest.json"
 MANIFEST_PATH = f"{TOOLKIT_DIR}/{MANIFEST_NAME}"
 DEFAULT_VAULT_NAME = ".kbv"
 
+TOOLKIT_RELEASE_OWNER = "iskuzminov"
+TOOLKIT_RELEASE_REPO = "engineering-toolkit"
+TOOLKIT_BUNDLE_VERSION = "1.0.0"
 
-class ToolkitNotInstalledError(RuntimeError):
-    """Toolkit ещё не установлен в Workspace."""
+GITHUB_RELEASES_URL = (
+    f"https://github.com/{TOOLKIT_RELEASE_OWNER}/{TOOLKIT_RELEASE_REPO}/releases/download"
+)
 
 
-class ToolkitSourceError(RuntimeError):
+class SupertoolNotInstalledError(RuntimeError):
+    """supertool ещё не установлен в Workspace."""
+
+
+class SupertoolSourceError(RuntimeError):
     """Не удалось найти исходники Toolkit."""
+
+
+def _bundle_cache_dir() -> Path:
+    """Каталог кэша загруженных бандлов Toolkit."""
+    return Path.home() / ".cache" / "supertool" / "toolkit-bundles"
+
+
+def _download_toolkit_bundle(version: str) -> Path:
+    """Скачать бандл Toolkit с GitHub Releases и распаковать в кэш."""
+    cache_dir = _bundle_cache_dir() / version
+    marker = cache_dir / ".ready"
+    if marker.is_file():
+        return cache_dir
+
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    zip_name = f"engineering-toolkit-{version}.zip"
+    url = f"{GITHUB_RELEASES_URL}/toolkit-v{version}/{zip_name}"
+
+    with tempfile.NamedTemporaryFile(suffix=".zip", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+        try:
+            with urllib.request.urlopen(url) as response:
+                shutil.copyfileobj(response, tmp)
+        except Exception as exc:
+            tmp_path.unlink(missing_ok=True)
+            raise SupertoolSourceError(
+                f"Не удалось скачать бандл Toolkit {version} с {url}: {exc}"
+            ) from exc
+
+    with zipfile.ZipFile(tmp_path, "r") as zf:
+        zf.extractall(cache_dir)
+    tmp_path.unlink(missing_ok=True)
+    marker.touch()
+    return cache_dir
 
 
 def find_source_root() -> Path:
@@ -43,7 +89,16 @@ def find_source_root() -> Path:
                 path / "adapters" / "opencode" / "manifest.yaml"
             ).is_file():
                 return path
-    raise ToolkitSourceError("Не найдены исходники Toolkit (core/ и adapters/opencode/).")
+
+    # Разработка из исходников не удалась — пробуем загрузить бандл с GitHub Releases.
+    try:
+        return _download_toolkit_bundle(TOOLKIT_BUNDLE_VERSION)
+    except SupertoolSourceError:
+        raise SupertoolSourceError(
+            "Не найдены исходники Toolkit (core/ и adapters/opencode/). "
+            "Укажите TOOLKIT_SOURCE или создайте релиз toolkit-v"
+            f"{TOOLKIT_BUNDLE_VERSION} на GitHub Releases."
+        )
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -236,7 +291,7 @@ def install(
     workspace = Path(workspace).expanduser().resolve()
     old_manifest = load_manifest(workspace)
     if require_existing and old_manifest is None:
-        raise ToolkitNotInstalledError(f"Toolkit не установлен в {workspace}")
+        raise SupertoolNotInstalledError(f"supertool не установлен в {workspace}")
 
     if require_existing:
         profile = old_manifest.get("profile") if old_manifest else None
@@ -290,7 +345,11 @@ def install(
         else:
             result.conflicts.append(rel_path)
 
-    manifest: dict = {"toolkit_version": __version__, "files": managed}
+    manifest: dict = {
+        "toolkit_version": __version__,
+        "supertool_version": __version__,
+        "files": managed,
+    }
     if profile is not None:
         manifest["profile"] = profile
     if result.vault is not None:
@@ -319,6 +378,7 @@ class InstallStatus:
     """Состояние установки Toolkit в Workspace."""
 
     toolkit_version: str
+    supertool_version: str | None
     profile: str | None
     vault: Path | None
     files: list[FileStatus]
@@ -349,6 +409,7 @@ def get_status(workspace: Path) -> InstallStatus | None:
 
     return InstallStatus(
         toolkit_version=str(manifest.get("toolkit_version", "")),
+        supertool_version=str(manifest.get("supertool_version", "")),
         profile=manifest.get("profile"),
         vault=vault,
         files=statuses,

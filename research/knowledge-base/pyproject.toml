@@ -9,7 +9,7 @@ dependencies = [
 dynamic = ["version"]
 
 [project.scripts]
-ekit-kb = "toolkit_kb.cli_kb:main"
+toolkit-kb = "toolkit_kb.cli_kb:main"
 
 [build-system]
 requires = ["hatchling"]

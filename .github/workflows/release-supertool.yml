@@ -1,0 +1,68 @@
+name: Release supertool
+
+on:
+  push:
+    tags:
+      - 'supertool-v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Установить uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Получить версию из тега
+        run: |
+          echo "SUPERTOOL_VERSION=${GITHUB_REF_NAME#supertool-v}" >> $GITHUB_ENV
+
+      - name: Собрать wheel и sdist для supertool
+        run: |
+          cd lifecycle
+          uv build
+
+      - name: Подготовить артефакты
+        run: |
+          VERSION=${SUPERTOOL_VERSION}
+          mkdir -p dist-release
+          cp lifecycle/dist/supertool-${VERSION}-py3-none-any.whl dist-release/ 2>/dev/null || true
+          cp lifecycle/dist/supertool-${VERSION}.tar.gz dist-release/ 2>/dev/null || true
+
+      - name: Создать checksums
+        run: |
+          cd dist-release
+          sha256sum * > checksums.sha256
+
+      - name: Создать GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: supertool ${{ env.SUPERTOOL_VERSION }}
+          body: |
+            supertool — командная утилита для инициализации и обновления Engineering Toolkit в Workspace.
+
+            Версия ${{ env.SUPERTOOL_VERSION }}.
+
+            Установка:
+            ```bash
+            uv tool install supertool
+            # или
+            pipx install supertool
+            ```
+
+            Использование:
+            ```bash
+            supertool init <путь> <профиль>
+            supertool status <путь>
+            supertool update <путь>
+            ```
+
+            Профили: `research`, `architecture`, `development`.
+            Используйте `--vault <путь>` для подключения существующей базы знаний.
+          files: |
+            dist-release/*
+            dist-release/checksums.sha256

@@ -175,7 +175,7 @@ def cmd_status(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     """Собрать парсер аргументов командной строки."""
     parser = argparse.ArgumentParser(
-        prog="ekit-kb",
+        prog="toolkit-kb",
         description="Управление базой знаний: таксономия, скорринг, артефакты.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

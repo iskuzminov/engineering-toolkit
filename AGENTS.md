@@ -9,16 +9,16 @@
 - `uv sync` — создать `.venv` и установить рабочие пакеты (корневой `pyproject.toml` — uv workspace).
 - `uv run pytest` — все тесты (`lifecycle/tests`, `research/knowledge-base/tests`; см. `testpaths` в корневом `pyproject.toml`).
 - `uv run pytest <путь>` — один файл, например `uv run pytest lifecycle/tests/test_cli.py`; `-k <имя>` — один тест.
-- `ekit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`; псевдоним `toolkit` сохранён).
-- `ekit bootstrap <профиль> --workspace <PATH> [--vault PATH | --vault-name NAME]` — установить Toolkit в существующий каталог; профили: `research` (только агент Researcher), `architecture` (только агент Architect), `development` (только агент Developer). В любом профиле создаётся база знаний (Vault).
-- `ekit init <ПУТЬ> <профиль> [--vault PATH | --vault-name NAME]` — инициализировать новый каталог: скопировать базовые файлы Toolkit и применить профиль. Запускается из терминала до открытия каталога в OpenCode.
-- `ekit update [WORKSPACE]`, `ekit status [WORKSPACE]` — обновить управляемые файлы или показать состояние; изменённые пользователем файлы пропускаются, Vault не перезаписывается.
-- `uv tool install --editable ./lifecycle` — установить `ekit` в `~/.local/bin` для запуска без `uv run`; `uv tool install --editable ./lifecycle --force` — глобально переустановить после изменений зависимостей/состава пакета.
+- `supertool version` — CLI установщика (входная точка `supertool.cli:main`, пакет `supertool`).
+- `supertool bootstrap <профиль> --workspace <PATH> [--vault PATH | --vault-name NAME]` — установить Toolkit в существующий каталог; профили: `research` (только агент Researcher), `architecture` (только агент Architect), `development` (только агент Developer). В любом профиле создаётся база знаний (Vault).
+- `supertool init <ПУТЬ> <профиль> [--vault PATH | --vault-name NAME]` — инициализировать новый каталог: скопировать базовые файлы Toolkit и применить профиль. Запускается из терминала до открытия каталога в OpenCode. `--vault` позволяет подключить существующую базу знаний по указанному пути.
+- `supertool update [WORKSPACE]`, `supertool status [WORKSPACE]` — обновить управляемые файлы или показать состояние; изменённые пользователем файлы пропускаются, Vault не перезаписывается.
+- `uv tool install --editable ./lifecycle` — установить `supertool` в `~/.local/bin` для запуска без `uv run`; `uv tool install --editable ./lifecycle --force` — глобально переустановить после изменений зависимостей/состава пакета.
 - Перед коммитом `uv run pytest` должен пройти.
 
 ## Структура
 
-- `lifecycle/` — пакет `toolkit`: установка/обновление в Workspace; код в `src/toolkit/`.
+- `lifecycle/` — пакет `supertool`: установка/обновление в Workspace; код в `src/supertool/`.
 - `research/knowledge-base/` — пакет `toolkit_kb`: база знаний; код в `src/toolkit_kb/`.
 - `core/` — переносимое содержимое (агенты, Skills, правила, шаблоны), без настроек конкретной среды.
 - `adapters/opencode/` — всё специфичное для OpenCode 2.
@@ -28,7 +28,7 @@
 
 ## Версии
 
-- Пакет `toolkit` реализует CLI `ekit` (`version`, `bootstrap research`, `update`, `status`); профиль `research` устанавливает только агента `researcher`; пакет `toolkit_kb` содержит фундамент базы знаний (Vault, таксономия, SQLite, метаданные, шаблоны).
+- Пакет `supertool` реализует CLI `supertool` (`version`, `bootstrap`, `init`, `update`, `status`); профиль `research` устанавливает только агента `researcher`; пакет `toolkit_kb` содержит фундамент базы знаний (Vault, таксономия, SQLite, метаданные, шаблоны).
 - Версия пакета хранится только в `__init__.py` (`__version__`), `pyproject.toml` берёт её через hatch — менять нужно `__init__.py`.
 - Остальные компоненты (сейчас `core`, `adapters/opencode`, пресеты) имеют `manifest.yaml` с `name`, `version`, `description`; строки в кавычках.
 

@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from toolkit import __version__
-from toolkit.cli import main
-from toolkit.installer import MANIFEST_PATH, sha256_file
+from supertool import __version__
+from supertool.cli import main
+from supertool.installer import MANIFEST_PATH, sha256_file
 from toolkit_kb.storage import DB_FILENAME
 from toolkit_kb.taxonomy import BUILTIN_TAXONOMY_PATH
 from toolkit_kb.templates import NOTE_TYPES

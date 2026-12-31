@@ -1,0 +1,81 @@
+name: Release Toolkit
+
+on:
+  push:
+    tags:
+      - 'toolkit-v*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Получить версию из тега
+        run: |
+          echo "TOOLKIT_VERSION=${GITHUB_REF_NAME#toolkit-v}" >> $GITHUB_ENV
+
+      - name: Собрать бандл Toolkit в ZIP
+        run: |
+          VERSION=${TOOLKIT_VERSION}
+          BUILD_DIR=toolkit-build
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR"
+
+          # Копируем содержимое Toolkit для бандла
+          cp -r core "$BUILD_DIR/"
+          cp -r adapters "$BUILD_DIR/"
+          cp -r presets "$BUILD_DIR/"
+          cp -r research/knowledge-base/src "$BUILD_DIR/knowledge-base-src"
+          cp research/knowledge-base/pyproject.toml "$BUILD_DIR/knowledge-base-src/" 2>/dev/null || true
+
+          # bundle.json описывает формат бандла и совместимость
+          cat > "$BUILD_DIR/bundle.json" <<EOF
+          {
+            "format": 1,
+            "toolkit_version": "$VERSION",
+            "description": "Engineering Toolkit bundle for supertool installer",
+            "profiles": {
+              "research": { "agents": ["researcher"], "init_vault": true },
+              "architecture": { "agents": ["architect"], "init_vault": true },
+              "development": { "agents": ["developer"], "init_vault": true }
+            },
+            "components": {
+              "core": "core/",
+              "adapter_opencode": "adapters/opencode/",
+              "preset_obsidian": "presets/obsidian/",
+              "knowledge_base": "knowledge-base-src/"
+            }
+          }
+          EOF
+
+          ZIP_NAME="engineering-toolkit-${VERSION}.zip"
+          (cd "$BUILD_DIR" && zip -r "../$ZIP_NAME" .)
+
+      - name: Создать checksum
+        run: |
+          ZIP_NAME="engineering-toolkit-${TOOLKIT_VERSION}.zip"
+          sha256sum "$ZIP_NAME" > "${ZIP_NAME}.sha256"
+
+      - name: Создать GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Toolkit ${{ env.TOOLKIT_VERSION }}
+          body: |
+            Engineering Toolkit бандл версии ${{ env.TOOLKIT_VERSION }}.
+
+            В архиве:
+            - `core/` — агенты, Skills, правила, шаблоны
+            - `adapters/opencode/` — конфигурация OpenCode 2
+            - `presets/obsidian/` — пресет Obsidian Vault
+            - `knowledge-base-src/` — исходники пакета `toolkit_kb`
+            - `bundle.json` — описание формата бандла и профили
+
+            Установите `supertool` и выполните:
+            `supertool init <путь> <профиль>`
+          files: |
+            engineering-toolkit-*.zip
+            engineering-toolkit-*.zip.sha256

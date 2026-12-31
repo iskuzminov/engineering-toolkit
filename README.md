@@ -4,7 +4,7 @@
 
 ## Состояние
 
-Этап 5 из 16 дорожной карты: реализованы профиль `research` (`ekit bootstrap research`), установка Core и OpenCode Adapter, инициализация Vault базы знаний (структура коллекций, `.kb/`, таксономия, SQLite, пресет Obsidian и шаблоны заметок). Импорт и операции с артефактами — следующий этап.
+Этап 5 из 16 дорожной карты: реализованы профиль `research` (`supertool bootstrap research`), установка Core и OpenCode Adapter, инициализация Vault базы знаний (структура коллекций, `.kb/`, таксономия, SQLite, пресет Obsidian и шаблоны заметок). Импорт и операции с артефактами — следующий этап.
 
 ## Структура
 
@@ -15,7 +15,7 @@
 | `research/knowledge-base/` | База знаний: Python-пакет `toolkit_kb` |
 | `architecture/` | Architecture Toolkit |
 | `development/` | Development Toolkit |
-| `lifecycle/` | Установка и обновление: Python-пакет `toolkit` |
+| `lifecycle/` | Установка и обновление: Python-пакет `supertool` |
 | `presets/obsidian/` | Пресет Obsidian Vault |
 | `testing/test-workspace/` | Фикстуры и описание Test Workspace |
 | `docs/` | Концепция, дорожная карта, спецификации, соглашения |
@@ -27,35 +27,35 @@
 ```bash
 uv sync                 # создать окружение и установить пакеты
 uv run pytest           # тесты
-uv run ekit version      # проверка командной строки установщика
+uv run supertool version      # проверка командной строки установщика
 ```
 
-Утилита `ekit` в текущем проекте (псевдоним `toolkit` сохранён):
+Утилита `supertool` в текущем проекте:
 
 ```bash
 uv tool install --editable ./lifecycle
-ekit init ../my-workspace research          # подготовить каталог до открытия в OpenCode
-ekit status ../my-workspace                  # проверить состояние
-ekit version                                 # версия установщика
+supertool init ../my-workspace research          # подготовить каталог до открытия в OpenCode
+supertool status ../my-workspace                  # проверить состояние
+supertool version                                 # версия установщика
 ```
 
 Глобальное обновление установленной утилиты после изменений репозитория:
 
 ```bash
 uv tool install --editable ./lifecycle --force  # переустановить после изменения зависимостей/состава пакета
-uv tool list                                    # проверить установленный пакет toolkit и команды ekit/toolkit
-uv tool upgrade toolkit                         # для установки не в editable-режиме
-ekit version
+uv tool list                                    # проверить установленный пакет supertool и команду supertool
+uv tool upgrade supertool                       # для установки не в editable-режиме
+supertool version
 ```
 
 ## Работа внутри OpenCode
 
 После инициализации каталога откройте его в OpenCode. Доступны слэш-команды:
 
-- `/ekit version` — версия установщика
-- `/ekit status` — состояние установки, профиль и Vault
-- `/ekit update` — обновить управляемые файлы (не трогая пользовательские заметки)
-- `/ekit bootstrap research` — применить профиль research к текущему Workspace
+- `/supertool version` — версия установщика
+- `/supertool status` — состояние установки, профиль и Vault
+- `/supertool update` — обновить управляемые файлы (не трогая пользовательские заметки)
+- `/supertool bootstrap research` — применить профиль research к текущему Workspace
 
 ## Документы
 

@@ -5,7 +5,7 @@ requires-python = ">=3.12"
 [manifest]
 members = [
     "engineering-toolkit",
-    "toolkit",
+    "supertool",
     "toolkit-kb",
 ]
 
@@ -23,7 +23,7 @@ name = "engineering-toolkit"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "toolkit" },
+    { name = "supertool" },
     { name = "toolkit-kb" },
 ]
 
@@ -34,7 +34,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "toolkit", editable = "lifecycle" },
+    { name = "supertool", editable = "lifecycle" },
     { name = "toolkit-kb", editable = "research/knowledge-base" },
 ]
 
@@ -158,7 +158,7 @@ wheels = [
 ]
 
 [[package]]
-name = "toolkit"
+name = "supertool"
 source = { editable = "lifecycle" }
 dependencies = [
     { name = "pyyaml" },

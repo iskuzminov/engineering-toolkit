@@ -5,22 +5,22 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from toolkit import __version__
-from toolkit.installer import (
+from supertool import __version__
+from supertool.installer import (
     DEFAULT_VAULT_NAME,
-    ToolkitNotInstalledError,
-    ToolkitSourceError,
+    SupertoolNotInstalledError,
+    SupertoolSourceError,
     get_status,
     install,
 )
-from toolkit.profiles import PROFILE_NAMES
+from supertool.profiles import PROFILE_NAMES
 from toolkit_kb.errors import KnowledgeBaseError
 
 
 def build_parser() -> argparse.ArgumentParser:
     """Собрать разбор аргументов командной строки."""
     parser = argparse.ArgumentParser(
-        prog="ekit",
+        prog="supertool",
         description="Установка и обновление Engineering Toolkit в Workspace.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
@@ -105,7 +105,7 @@ def _print_install_result(result) -> None:
     if result.conflicts:
         for rel_path in result.conflicts:
             print(f"Пропущен файл, изменённый пользователем: {rel_path}")
-    print(f"Toolkit {result.toolkit_version}: {result.workspace}")
+    print(f"supertool {result.toolkit_version}: {result.workspace}")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -146,9 +146,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             workspace = Path(args.workspace)
             status = get_status(workspace)
             if status is None:
-                print(f"Toolkit не установлен в {workspace.resolve()}")
+                print(f"supertool не установлен в {workspace.resolve()}")
                 return 1
             print(f"Версия Toolkit: {status.toolkit_version}")
+            print(f"Версия supertool: {status.supertool_version}")
             if status.profile:
                 print(f"Профиль: {status.profile}")
             if status.vault is not None:
@@ -156,7 +157,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             for item in status.files:
                 print(f"{item.state:9} {item.path}")
             return 0
-    except (ToolkitNotInstalledError, ToolkitSourceError, KnowledgeBaseError, ValueError, OSError) as exc:
+    except (SupertoolNotInstalledError, SupertoolSourceError, KnowledgeBaseError, ValueError, OSError) as exc:
         print(f"Ошибка: {exc}")
         return 1
     raise AssertionError(f"Неизвестная команда: {args.command}")

@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from toolkit import __version__
-from toolkit.cli import main
-from toolkit.installer import MANIFEST_PATH
+from supertool import __version__
+from supertool.cli import main
+from supertool.installer import MANIFEST_PATH
 
 
 def test_version_prints_package_version(capsys):

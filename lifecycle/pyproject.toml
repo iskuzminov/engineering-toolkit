@@ -1,5 +1,5 @@
 [project]
-name = "toolkit"
+name = "supertool"
 description = "Установка и обновление Engineering Toolkit в Workspace: bootstrap, update, status"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -10,15 +10,14 @@ dependencies = [
 dynamic = ["version"]
 
 [project.scripts]
-ekit = "toolkit.cli:main"
-toolkit = "toolkit.cli:main"
+supertool = "supertool.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/toolkit/__init__.py"
+path = "src/supertool/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/toolkit"]
+packages = ["src/supertool"]

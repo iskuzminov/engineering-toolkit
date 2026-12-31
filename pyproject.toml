@@ -5,7 +5,7 @@ description = "Engineering Toolkit — рабочее пространство �
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "toolkit",
+    "supertool",
     "toolkit_kb",
 ]
 
@@ -18,7 +18,7 @@ dev = [
 package = false
 
 [tool.uv.sources]
-toolkit = { workspace = true }
+supertool = { workspace = true }
 toolkit_kb = { workspace = true }
 
 [tool.uv.workspace]
