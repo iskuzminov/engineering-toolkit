@@ -1,0 +1,3 @@
+name: test-workspace
+version: 0.1.0
+description: "Фикстуры и описание Test Workspace для проверки установки, обновления и сквозных сценариев"

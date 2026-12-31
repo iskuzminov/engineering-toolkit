@@ -1,0 +1,4 @@
+name: adapter-opencode
+version: 0.1.0
+description: "Настройки Engineering Toolkit для OpenCode 2"
+# Что и куда устанавливается в Workspace, определяется на этапе 4 вместе с установщиком.

@@ -1,0 +1,34 @@
+[project]
+name = "engineering-toolkit"
+version = "0.1.0"
+description = "Engineering Toolkit — рабочее пространство монорепозитория"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "toolkit",
+    "toolkit_kb",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+toolkit = { workspace = true }
+toolkit_kb = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+    "lifecycle",
+    "research/knowledge-base",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "lifecycle/tests",
+    "research/knowledge-base/tests",
+]

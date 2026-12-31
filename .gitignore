@@ -1,0 +1,21 @@
+# Файлы песочницы
+/upload
+/download
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Секреты и локальные настройки
+.env
+.env.*
+*.local.json
+
+# Рабочие файлы
+.DS_Store
+*.log

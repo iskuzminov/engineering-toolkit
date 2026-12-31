@@ -1,0 +1,17 @@
+[project]
+name = "toolkit_kb"
+description = "База знаний Engineering Toolkit: артефакты, метаданные, таксономия, классификация, скоринг, статистика"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+dynamic = ["version"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/toolkit_kb/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toolkit_kb"]

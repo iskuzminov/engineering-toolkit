@@ -1,0 +1,22 @@
+[project]
+name = "toolkit"
+description = "Установка и обновление Engineering Toolkit в Workspace: bootstrap, update, status"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pyyaml>=6",
+]
+dynamic = ["version"]
+
+[project.scripts]
+toolkit = "toolkit.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/toolkit/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/toolkit"]
