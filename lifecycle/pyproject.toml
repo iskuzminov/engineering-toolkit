@@ -9,7 +9,7 @@ dependencies = [
 dynamic = ["version"]
 
 [project.scripts]
-engkit = "toolkit.cli:main"
+ekit = "toolkit.cli:main"
 toolkit = "toolkit.cli:main"
 
 [build-system]

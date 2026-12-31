@@ -16,7 +16,7 @@ from toolkit.installer import (
 def build_parser() -> argparse.ArgumentParser:
     """Собрать разбор аргументов командной строки."""
     parser = argparse.ArgumentParser(
-        prog="engkit",
+        prog="ekit",
         description="Установка и обновление Engineering Toolkit в Workspace.",
     )
     commands = parser.add_subparsers(dest="command", required=True)

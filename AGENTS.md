@@ -9,9 +9,9 @@
 - `uv sync` — создать `.venv` и установить рабочие пакеты (корневой `pyproject.toml` — uv workspace).
 - `uv run pytest` — все тесты (`lifecycle/tests`, `research/knowledge-base/tests`; см. `testpaths` в корневом `pyproject.toml`).
 - `uv run pytest <путь>` — один файл, например `uv run pytest lifecycle/tests/test_cli.py`; `-k <имя>` — один тест.
-- `uv run engkit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`; псевдоним `toolkit` сохранён).
-- `uv run engkit bootstrap <WORKSPACE>`, `update`, `status` — установка/обновление/проверка Workspace; управляются только `.toolkit/` и `.opencode/`, изменённые пользователем файлы пропускаются.
-- `uv tool install --editable ./lifecycle` — установить `engkit` в `~/.local/bin` для запуска без `uv run`.
+- `uv run ekit version` — CLI установщика (входная точка `toolkit.cli:main`, пакет `toolkit`; псевдоним `toolkit` сохранён).
+- `uv run ekit bootstrap <WORKSPACE>`, `update`, `status` — установка/обновление/проверка Workspace; управляются только `.toolkit/` и `.opencode/`, изменённые пользователем файлы пропускаются.
+- `uv tool install --editable ./lifecycle` — установить `ekit` в `~/.local/bin` для запуска без `uv run`.
 - Перед коммитом `uv run pytest` должен пройти.
 
 ## Структура
@@ -26,7 +26,7 @@
 
 ## Версии
 
-- Пакет `toolkit` реализует CLI `engkit` (`version`, `bootstrap`, `update`, `status`); пакет `toolkit_kb` пока пуст.
+- Пакет `toolkit` реализует CLI `ekit` (`version`, `bootstrap`, `update`, `status`); пакет `toolkit_kb` пока пуст.
 - Версия пакета хранится только в `__init__.py` (`__version__`), `pyproject.toml` берёт её через hatch — менять нужно `__init__.py`.
 - Остальные компоненты (сейчас `core`, `adapters/opencode`, пресеты) имеют `manifest.yaml` с `name`, `version`, `description`; строки в кавычках.
 
